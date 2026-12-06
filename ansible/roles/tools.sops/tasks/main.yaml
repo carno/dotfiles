@@ -7,7 +7,7 @@
     password: "{{ github_token }}"
     force_basic_auth: "{{ gh_auth }}"
   register: sops_github_details
-  when: sops.version is undefined
+  when: sops.version is undefined and sops.distro is false
   tags:
     - tools
     - sops
@@ -21,7 +21,7 @@
     - tools
     - sops
 
-- name: Install sops
+- name: Install sops (github)
   ansible.builtin.apt:
     deb: "https://github.com/getsops/sops/releases/download/{{ sops.version }}/sops_{{ sops.version | replace ('v', '') }}_amd64.deb"
   become: true
@@ -30,3 +30,15 @@
   tags:
     - tools
     - sops
+  when: sops.distro is false
+
+- name: Install sops (distro)
+  ansible.builtin.apt:
+    name: sops
+  become: true
+  become_method: su
+  become_flags: '-'
+  tags:
+    - tools
+    - sops
+  when: sops.distro is true
