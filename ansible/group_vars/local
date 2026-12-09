@@ -12,17 +12,17 @@ python_tools:
 az:
   version: '2.91.0'
 flux:
-  version: 'v2.9.5'
+  version: 'v2.9.6'
 glab:
   version: 'v1.131.0'
 helm:
-  version: 'v3.22.1'
+  version: 'v3.22.2'
 kubectl:
-  version: 'v1.34.8'
+  version: 'v1.34.13'
 kustomize:
   version: 'v5.7.1'
 opentofu:
-  version: 'v1.12.9'
+  version: 'v1.12.13'
 sops:
   distro: true
 skaffold:
