@@ -14,7 +14,7 @@ az:
 flux:
   version: 'v2.9.6'
 glab:
-  version: 'v1.131.0'
+  version: 'v1.138.0'
 helm:
   version: 'v3.22.2'
 kubectl:
