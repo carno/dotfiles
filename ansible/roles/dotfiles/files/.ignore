@@ -4,6 +4,7 @@
 .config/microsoft-edge/
 .envs/
 .git/
+.grok/memory-v2/
 .local/bin
 .local/lib/
 .local/share/
