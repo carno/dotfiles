@@ -32,9 +32,20 @@
     - az
     - work
 
+- name: Download az archive
+  ansible.builtin.get_url:
+    url: "https://github.com/Azure/azure-cli/releases/download/azure-cli-{{ az.version }}/azure-cli-{{ az.version }}-linux-x86_64.tar.gz"
+    dest: "{{ lookup('ansible.builtin.env', 'HOME') }}/.local/opt/azure-cli-{{ az.version }}.tar.gz"
+    mode: '0644'
+    timeout: 300
+  tags:
+    - never
+    - az
+    - work
+
 - name: Install az
   ansible.builtin.unarchive:
-    src: "https://github.com/Azure/azure-cli/releases/download/azure-cli-{{ az.version }}/azure-cli-{{ az.version }}-linux-x86_64.tar.gz"
+    src: "{{ lookup('ansible.builtin.env', 'HOME') }}/.local/opt/azure-cli-{{ az.version }}.tar.gz"
     dest: "{{ lookup('ansible.builtin.env', 'HOME') }}/.local/opt/azure-cli-{{ az.version }}"
     remote_src: true
   register: az_install
