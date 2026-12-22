@@ -200,6 +200,7 @@ let g:coc_global_extensions = [
     \ 'coc-snippets',
     \ 'coc-sh',
     \ 'coc-tag',
+    \ 'coc-toml',
     \ 'coc-typos',
     \ 'coc-yaml'
 \ ]

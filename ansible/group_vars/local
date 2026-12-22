@@ -5,6 +5,7 @@ python_tools:
   - 'pydeps'
   - 'ruff'
   - 'tmuxp'
+  - 'tombi'
   - 'tox'
   - 'typos'
   - 'yamllint'
